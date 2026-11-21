@@ -10,6 +10,10 @@ To use the code in this example you **must** have an valid [AWS account](https:/
 
 [User Sticker App](https://github.com/anijitsahu/react-app-simple-user-sticker-app) is related to this application.
 
+
+![Node JS](https://img.shields.io/badge/Node_JS-22.1.3-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Serverless Framework](https://img.shields.io/badge/Serverless_Framework-3.17.2-FD5750?logo=serverless) ![npm](https://img.shields.io/badge/npm-10.1.3-00CA8E?logo=npm) ![MongoDB](https://img.shields.io/badge/Mongo_DB-4.2.2-green?logo=mongodb) ![Dotenv](https://img.shields.io/badge/Dotenv-15.0.3-ECDF3F?logo=dotenv) ![AWS SDK](https://img.shields.io/badge/AWS_SDK-3.131.0-61DAFB?logo=aws)
+
+
 ## Features
 1. [AWS Lambda](https://aws.amazon.com/lambda/) function using [NodeJS](https://nodejs.org/en/docs/)
 2. Function is using latest version of [AWS SDK JavaScript v3](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html) with all **ES6+**  syntaxes like Promises, `async/await`
