@@ -1,7 +1,7 @@
 // NPM dependencies
 import jwt from "jsonwebtoken";
 
-import { sendResponse } from "./sendResponse.js";
+import { sendResponse } from "./response.utils.js";
 
 // extract the token methods
 const { sign, verify } = jwt;

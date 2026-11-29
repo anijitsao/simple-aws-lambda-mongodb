@@ -1,0 +1,34 @@
+service: simple-aws-lamba-mongodb
+frameworkVersion: '3'
+plugins:
+- serverless-dotenv-plugin
+- serverless-offline
+
+configValidationMode: error
+provider:
+  name: aws
+  region: ap-south-1
+  runtime: nodejs20.x
+  memorySize: 128
+  deploymentMethod: direct
+functions:
+  getAllUsers:
+    handler: src/services/getuser.getAllUsersHandler
+    events:
+    - httpApi: GET /getallusers
+  addUser:
+    handler: src/services/adduser.service.addUserHandler
+    events:
+    - httpApi: POST /adduser
+  deleteUser:
+    handler: src/services/deleteuser.service.deleteUserHandler
+    events:
+    - httpApi: DELETE /deleteuser
+  updateUser:
+    handler: src/services/updateuser.service.updateUserHandler
+    events:
+    - httpApi: PUT /updateuser
+  login:
+    handler: src/services/login.service.loginHandler
+    events:
+    - httpApi: POST /login

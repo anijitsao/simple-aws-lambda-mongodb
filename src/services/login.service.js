@@ -1,7 +1,7 @@
 // local dependencies
-import { createToken } from "../helpers/jwtHelpers.js";
-import { sendResponse } from "../helpers/sendResponse.js";
-import { findUserFromDb } from "../dbRelated/logindDbOps.js";
+import { createToken } from "../utils/jwt.utils.js";
+import { sendResponse } from "../utils/response.utils.js";
+import { findUserFromDb } from "./login.db.service.js";
 
 export async function loginHandler(event) {
   const payload = event.body && JSON.parse(event.body);

@@ -1,11 +1,11 @@
 // local dependencies
-import { sendResponse } from "../helpers/sendResponse.js";
+import { sendResponse } from "../utils/response.utils.js";
 import {
   createConnectionToDB,
   closeConnectionToDB,
   selectDB,
   convertToObjectId,
-} from "../helpers/dbHelpers.js";
+} from "../utils/db.utils.js";
 
 // redis dependencies
 import {
@@ -13,7 +13,7 @@ import {
   getValueFromRedis,
   connectRedis,
   closeConnectionToRedis,
-} from "../helpers/redisHelpers.js";
+} from "../utils/redis.utils.js";
 
 // all the db related process variables
 const { DB_NAME, COLLECTION_USER_STICKER, SUCCESS_CODE, ERROR_CODE } =
