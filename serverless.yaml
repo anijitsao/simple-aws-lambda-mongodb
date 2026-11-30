@@ -11,22 +11,22 @@ provider:
   deploymentMethod: direct
 functions:
   getAllUsers:
-    handler: src/services/userService.getAllUsersHandler
+    handler: src/services/users/getuser.getAllUsersHandler
     events:
       - httpApi: GET /getallusers
   addUser:
-    handler: src/services/userService.addUserHandler
+    handler: src/services/users/adduser.addUserHandler
     events:
       - httpApi: POST /adduser
   deleteUser:
-    handler: src/services/userService.deleteUserHandler
+    handler: src/services/users/deleteuser.deleteUserHandler
     events:
       - httpApi: DELETE /deleteuser
   updateUser:
-    handler: src/services/userService.updateUserHandler
+    handler: src/services/users/updateuser.updateUserHandler
     events:
       - httpApi: PUT /updateuser
   login:
-    handler: src/services/loginService.loginHandler
+    handler: src/services/login/login.loginHandler
     events:
       - httpApi: POST /login

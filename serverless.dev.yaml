@@ -8,7 +8,7 @@ configValidationMode: error
 provider:
   name: aws
   region: ap-south-1
-  runtime: nodejs20.x
+  runtime: nodejs26.x
   memorySize: 128
   deploymentMethod: direct
 functions:
