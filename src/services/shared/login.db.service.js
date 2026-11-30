@@ -3,7 +3,7 @@ import {
   createConnectionToDB,
   closeConnectionToDB,
   selectDB,
-} from "../utils/db.utils.js";
+} from "../../utils/db.utils.js";
 
 // all the db related process variables
 const { DB_NAME, COLLECTION_USER_STICKER } = process.env;

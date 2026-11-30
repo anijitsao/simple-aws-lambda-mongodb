@@ -1,8 +1,8 @@
 service: simple-aws-lamba-mongodb
-frameworkVersion: '3'
+frameworkVersion: "4"
 plugins:
-- serverless-dotenv-plugin
-- serverless-offline
+  - serverless-dotenv-plugin
+  - serverless-offline
 
 configValidationMode: error
 provider:
@@ -13,22 +13,22 @@ provider:
   deploymentMethod: direct
 functions:
   getAllUsers:
-    handler: src/services/getuser.getAllUsersHandler
+    handler: src/services/users/getuser.getAllUsersHandler
     events:
-    - httpApi: GET /getallusers
+      - httpApi: GET /getallusers
   addUser:
-    handler: src/services/adduser.service.addUserHandler
+    handler: src/services/users/adduser.addUserHandler
     events:
-    - httpApi: POST /adduser
+      - httpApi: POST /adduser
   deleteUser:
-    handler: src/services/deleteuser.service.deleteUserHandler
+    handler: src/services/users/deleteuser.deleteUserHandler
     events:
-    - httpApi: DELETE /deleteuser
+      - httpApi: DELETE /deleteuser
   updateUser:
-    handler: src/services/updateuser.service.updateUserHandler
+    handler: src/services/users/updateuser.updateUserHandler
     events:
-    - httpApi: PUT /updateuser
+      - httpApi: PUT /updateuser
   login:
-    handler: src/services/login.service.loginHandler
+    handler: src/services/login/login.loginHandler
     events:
-    - httpApi: POST /login
+      - httpApi: POST /login

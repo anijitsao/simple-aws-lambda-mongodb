@@ -5,8 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "serverless offline --config serverless.dev.yaml",
-    "start": "serverless deploy --config serverless.yaml"
+    "login": "serverless login",
+    "dev": "npm run login && NODE_ENV=development serverless offline --config serverless.dev.yaml",
+    "start": "npm run login && NODE_ENV=production serverless deploy --config serverless.yaml"
   },
   "type": "module",
   "keywords": [],
@@ -17,13 +18,13 @@
     "mongodb": "^7.9.1",
     "redis": "^6.4.0"
   },
-  "allowScripts": {
-    "serverless": "^3.40.0",
-    "serverless@3.40.0": true,
-    "es5-ext@0.10.64": true
-  },
   "devDependencies": {
+    "serverless": "^4.47.0",
     "serverless-dotenv-plugin": "^6.0.0",
-    "serverless-offline": "^13.10.2"
+    "serverless-offline": "^14.8.5"
+  },
+  "allowScripts": {
+    "serverless@4.47.0": true,
+    "esbuild@0.28.2": true
   }
 }

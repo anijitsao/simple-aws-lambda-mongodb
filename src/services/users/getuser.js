@@ -4,14 +4,14 @@ import {
   addUserToDB,
   deleteUserFromDB,
   updateUserToDB,
-} from "./user.db.service.js";
+} from "../shared/user.db.service.js";
 
 import {
   sendResponse,
   sendForbiddenResponse,
-} from "../utils/response.utils.js";
+} from "../../utils/response.utils.js";
 
-import { verifyToken } from "../utils/jwt.utils.js";
+import { verifyToken } from "../../utils/jwt.utils.js";
 
 const getAllUsersHandler = async (event) => {
   const verified = verifyToken(event);
