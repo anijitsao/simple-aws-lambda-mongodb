@@ -26,7 +26,7 @@ To use the code in this example you **must** have an valid [AWS account](https:/
   </li>  
   <li>
     All the deployment is created in <a href="https://aws.amazon.com/s3/">AWS S3</a> to store the <code>.zip</code> of the function code and <a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation</a> Stack. 
-    However, for local testing and development `serverless-offline` plugin is used.
+    However, for local testing and development <code>serverless-offline</code> plugin is used.
   </li>  
 
 </ol>

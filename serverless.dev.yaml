@@ -32,3 +32,7 @@ functions:
     handler: src/services/login/login.loginHandler
     events:
       - httpApi: POST /login
+  docs:
+      handler: src/services/docs/servedocs.handler
+      events:
+        - httpApi: GET /docs

@@ -1,0 +1,90 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "User Sticker API",
+    "version": "1.1.0",
+    "description": "API documentation for the User Sticke Application using Scalar and AWS Lambda"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/",
+      "description": "LocalHost Server"
+    }
+  ],
+  "paths": {
+    "/items/{itemId}": {
+      "get": {
+        "summary": "Get item details",
+        "parameters": [
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "ITM-101"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Item found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string", "example": "ITM-101" },
+                    "name": {
+                      "type": "string",
+                      "example": "Filter Coffee Beans"
+                    },
+                    "priceInr": { "type": "number", "example": 450 }
+                  },
+                  "required": ["id", "name", "priceInr"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+    "/login": {
+      "post": {
+        "summary": "Login route",
+        "parameters": [
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "ITM-101"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Item found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string", "example": "ITM-101" },
+                    "name": {
+                      "type": "string",
+                      "example": "Filter Coffee Beans"
+                    },
+                    "priceInr": { "type": "number", "example": 450 }
+                  },
+                  "required": ["id", "name", "priceInr"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+}
