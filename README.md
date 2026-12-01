@@ -25,8 +25,7 @@ To use the code in this example you **must** have an valid [AWS account](https:/
     <code>serverless.yaml</code> is used for deployment configuration.
   </li>  
   <li>
-    All the deployment is created in <a href="https://aws.amazon.com/s3/">AWS S3</a> to store the <code>.zip</code> of the function code and <a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation</a> Stack.
-
+    All the deployment is created in <a href="https://aws.amazon.com/s3/">AWS S3</a> to store the <code>.zip</code> of the function code and <a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation</a> Stack. 
     However, for local testing and development `serverless-offline` plugin is used.
   </li>  
 
@@ -36,7 +35,7 @@ To use the code in this example you **must** have an valid [AWS account](https:/
 7. [AWS HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop.html) are using [AWS API GateWay](https://aws.amazon.com/api-gateway/)
 
 <ol start="8">
-  <li> All data is saved in <a href="https://www.mongodb.com/docs/atlas/">MongoDB Atlas</a> i.e. <i>persistent</i>
+  <li> All data is saved in <a href="https://www.mongodb.com/docs/atlas/">MongoDB Atlas</a> i.e. <i>persistent</i>. You can either have one account or use local installation of the same.
   <li> <strong>Caching</strong> is used for faster response in the APIs. <a href="https://redis.io/">Redis</a> is used for that purpose</li> 
   <li> This APIs can also be consumed by any <b>Frontend Application</b>.</li> 
 </ol>
