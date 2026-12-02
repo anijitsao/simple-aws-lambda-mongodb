@@ -1,21 +1,32 @@
 {
   "name": "simple-aws-lamba-mongodb",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "login": "serverless login",
+    "dev": "serverless offline --stage development --config serverless.dev.yaml",
+    "start": "npm run login && serverless deploy --stage production --config serverless.yaml",
+    "generate:doc": "node src/services/docs/generateDoc.js"
   },
   "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devDependencies": {
-    "serverless-dotenv-plugin": "^4.0.1"
-  },
   "dependencies": {
-    "jsonwebtoken": "^8.5.1",
-    "mongodb": "^4.7.0",
-    "redis": "^4.1.1"
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.9.1",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7",
+    "zod-openapi": "^6.0.3"
+  },
+  "devDependencies": {
+    "serverless": "^4.47.0",
+    "serverless-offline": "^14.8.5"
+  },
+  "allowScripts": {
+    "serverless@4.47.0": true,
+    "esbuild@0.28.2": true
   }
 }

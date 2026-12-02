@@ -1,0 +1,51 @@
+service: simple-aws-lamba-mongodb
+frameworkVersion: "4"
+plugins:
+  - serverless-offline
+
+configValidationMode: error
+provider:
+  name: aws
+  region: ap-south-1
+  runtime: nodejs26.x
+  memorySize: 128
+  deploymentMethod: direct
+  environment:
+    APP_NAME: ${env:APP_NAME}
+    REGION: ${env:REGION}
+    URI_TO_CONNECT_MONGODB: ${env:URI_TO_CONNECT_MONGODB}
+    DB_NAME: ${env:DB_NAME}
+    COLLECTION_USER_STICKER: ${env:COLLECTION_USER_STICKER}
+    SUCCESS_CODE: ${env:SUCCESS_CODE}
+    ERROR_CODE: ${env:ERROR_CODE}
+    ERROR_FORBIDDEN_CODE: ${env:ERROR_FORBIDDEN_CODE}
+    JWT_SECRET: ${env:JWT_SECRET}
+    JWT_TOKEN_EXPIRES_IN: ${env:JWT_TOKEN_EXPIRES_IN}
+    REDIS_CONNECTION_URL: ${env:REDIS_CONNECTION_URL}
+    REDIS_CACHE_EXPIRY_TIME: ${env:REDIS_CACHE_EXPIRY_TIME}
+
+functions:
+  getAllUsers:
+    handler: src/services/users/getuser.getAllUsersHandler
+    events:
+      - httpApi: GET /getallusers
+  addUser:
+    handler: src/services/users/adduser.addUserHandler
+    events:
+      - httpApi: POST /adduser
+  deleteUser:
+    handler: src/services/users/deleteuser.deleteUserHandler
+    events:
+      - httpApi: DELETE /deleteuser
+  updateUser:
+    handler: src/services/users/updateuser.updateUserHandler
+    events:
+      - httpApi: PUT /updateuser
+  login:
+    handler: src/services/login/login.loginHandler
+    events:
+      - httpApi: POST /login
+  docs:
+    handler: src/services/docs/servedocs.handler
+    events:
+      - httpApi: GET /docs

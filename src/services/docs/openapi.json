@@ -1,0 +1,665 @@
+{
+	"openapi": "3.1.0",
+	"info": {
+		"title": "User Sticker API",
+		"version": "1.1.0"
+	},
+	"paths": {
+		"/login": {
+			"post": {
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"username": {
+										"type": "string",
+										"description": "A unique identifier for an user",
+										"example": "arisgh7"
+									}
+								},
+								"required": [
+									"username"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A Success message",
+													"example": "login successful"
+												},
+												"userInfo": {
+													"type": "object",
+													"properties": {
+														"username": {
+															"type": "string",
+															"description": "A unique identifier for an user",
+															"example": "arisgh7"
+														},
+														"name": {
+															"type": "string",
+															"description": "Full name of an user",
+															"example": "Arijit Singh"
+														}
+													},
+													"required": [
+														"username",
+														"name"
+													],
+													"additionalProperties": false
+												},
+												"token": {
+													"type": "string",
+													"description": "JWT token generated from Server",
+													"example": "ejaongli344lj4kk"
+												}
+											},
+											"required": [
+												"message",
+												"userInfo",
+												"token"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "User is not present"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/getallusers": {
+			"get": {
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"_id": {
+														"type": "string",
+														"description": "Unique ID of the user",
+														"example": "z68493020e4ack"
+													},
+													"name": {
+														"type": "string",
+														"description": "Full Name of the user",
+														"example": "John Doe"
+													},
+													"designation": {
+														"type": "string",
+														"description": "Designation of the user",
+														"example": "Singer"
+													}
+												},
+												"required": [
+													"_id",
+													"name",
+													"designation"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Error message description",
+													"example": "Unable to perform the operation"
+												},
+												"error": {
+													"type": "string",
+													"description": "Error code",
+													"example": "DataBaseError"
+												}
+											},
+											"required": [
+												"message",
+												"error"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "403 Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Forbidden message",
+													"example": "Token Validation error"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/adduser": {
+			"post": {
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string",
+										"description": "Full Name of the user",
+										"example": "John Doe"
+									},
+									"designation": {
+										"type": "string",
+										"description": "Designation of the user",
+										"example": "Singer"
+									}
+								},
+								"required": [
+									"name",
+									"designation"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"_id": {
+													"type": "string",
+													"description": "ID of the user created",
+													"example": "6b10187d489d4da155408ac3"
+												},
+												"name": {
+													"type": "string",
+													"description": "Full Name of the user",
+													"example": "John Doe"
+												},
+												"designation": {
+													"type": "string",
+													"description": "Designation of the user",
+													"example": "Singer"
+												}
+											},
+											"required": [
+												"_id",
+												"name",
+												"designation"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Error message description",
+													"example": "Unable to perform the operation"
+												},
+												"error": {
+													"type": "string",
+													"description": "Error code",
+													"example": "DataBaseError"
+												}
+											},
+											"required": [
+												"message",
+												"error"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "403 Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Forbidden message",
+													"example": "Token Validation error"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/deleteuser": {
+			"delete": {
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "recordId",
+						"schema": {
+							"type": "string"
+						},
+						"required": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"deletedCount": {
+													"type": "number",
+													"description": "Count of the records deleted",
+													"example": 1
+												}
+											},
+											"required": [
+												"deletedCount"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Error message description",
+													"example": "Unable to perform the operation"
+												},
+												"error": {
+													"type": "string",
+													"description": "Error code",
+													"example": "DataBaseError"
+												}
+											},
+											"required": [
+												"message",
+												"error"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "403 Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Forbidden message",
+													"example": "Token Validation error"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/updateuser": {
+			"put": {
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"updateId": {
+										"type": "string",
+										"description": "Id of the record to be updated",
+										"example": "aje76930nfkll"
+									},
+									"updateDoc": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string",
+												"description": "Full Name of the user",
+												"example": "Arijit Singh"
+											},
+											"designation": {
+												"type": "string",
+												"description": "Designation of the user",
+												"example": "Singer"
+											},
+											"country": {
+												"type": "string",
+												"description": "Living Country of the user",
+												"example": "India"
+											}
+										},
+										"required": [
+											"name",
+											"designation",
+											"country"
+										]
+									}
+								},
+								"required": [
+									"updateId",
+									"updateDoc"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"modifiedCount": {
+													"type": "number",
+													"description": "Count of the records modified",
+													"example": 1
+												}
+											},
+											"required": [
+												"modifiedCount"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Error message description",
+													"example": "Unable to perform the operation"
+												},
+												"error": {
+													"type": "string",
+													"description": "Error code",
+													"example": "DataBaseError"
+												}
+											},
+											"required": [
+												"message",
+												"error"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "403 Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Forbidden message",
+													"example": "Token Validation error"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"securitySchemes": {
+			"bearerAuth": {
+				"type": "http",
+				"scheme": "bearer",
+				"bearerFormat": "JWT"
+			}
+		}
+	}
+}

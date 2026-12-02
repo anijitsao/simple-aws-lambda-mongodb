@@ -1,4 +1,4 @@
-import { redisClient } from "../lib/redisClient.js";
+import { redisClient } from "../lib/redis.client.js";
 
 const connectRedis = async () => {
   await redisClient.connect();

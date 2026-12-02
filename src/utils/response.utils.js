@@ -1,4 +1,4 @@
-export function sendResponse(statusCode, responseBody, jwtToken) {
+export function sendResponse(statusCode, responseBody) {
   const headers = {
     "content-type": "application/json",
     "x-xss-protection": "1; mode=block",
@@ -9,11 +9,6 @@ export function sendResponse(statusCode, responseBody, jwtToken) {
     "strict-transport-security": "max-age=63072000; includeSubdomains; preload",
   };
 
-  // if jwt token found add it to header
-  if (jwtToken) {
-    headers["Authorization"] = `Bearer ${jwtToken}`;
-  }
-
   return {
     statusCode,
     headers,
@@ -23,6 +18,8 @@ export function sendResponse(statusCode, responseBody, jwtToken) {
 
 export function sendForbiddenResponse() {
   return sendResponse(process.env.ERROR_FORBIDDEN_CODE, {
-    message: "Token validation error",
+    error: {
+      message: "Token validation error",
+    },
   });
 }
