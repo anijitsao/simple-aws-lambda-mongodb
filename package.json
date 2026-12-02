@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "login": "serverless login",
     "dev": "npm run login && NODE_ENV=development serverless offline --config serverless.dev.yaml",
-    "start": "npm run login && NODE_ENV=production serverless deploy --config serverless.yaml"
+    "start": "npm run login && NODE_ENV=production serverless deploy --config serverless.yaml",
+    "generate:doc": "node src/services/docs/generateDoc.js"
   },
   "type": "module",
   "keywords": [],

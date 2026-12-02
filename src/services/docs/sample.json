@@ -1,0 +1,191 @@
+{
+	"openapi": "3.1.0",
+	"info": {
+		"title": "User Sticker API",
+		"version": "1.0.0"
+	},
+	"paths": {
+		"/jobs/{jobId}": {
+			"put": {
+				"parameters": [
+					{
+						"in": "path",
+						"name": "jobId",
+						"schema": {
+							"$ref": "#/components/schemas/jobId"
+						},
+						"required": true,
+						"description": "A unique identifier for a job"
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"description": "Job title",
+										"example": "My job"
+									}
+								},
+								"required": [
+									"title"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"jobId": {
+											"$ref": "#/components/schemas/jobId"
+										},
+										"title": {
+											"type": "string",
+											"description": "Job title",
+											"example": "My job"
+										}
+									},
+									"required": [
+										"jobId",
+										"title"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/login": {
+			"post": {
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"username": {
+										"type": "string",
+										"description": "A unique identifier for an user",
+										"example": "arisgh7"
+									}
+								},
+								"required": [
+									"username"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A Success message",
+													"example": "login successful"
+												},
+												"userInfo": {
+													"type": "object",
+													"properties": {
+														"username": {
+															"type": "string",
+															"description": "A unique identifier for an user",
+															"example": "arisgh7"
+														},
+														"name": {
+															"type": "string",
+															"description": "Full name of an user",
+															"example": "Arijit Singh"
+														}
+													},
+													"required": [
+														"username",
+														"name"
+													],
+													"additionalProperties": false
+												},
+												"token": {
+													"type": "string",
+													"description": "JWT token generated from Server",
+													"example": "ejaongli344lj4kk"
+												}
+											},
+											"required": [
+												"message",
+												"userInfo",
+												"token"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "User is not present"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"jobId": {
+				"type": "string",
+				"description": "A unique identifier for a job",
+				"example": "12345"
+			}
+		}
+	}
+}
