@@ -1,4 +1,4 @@
-import data from "./sample.json" with { type: "json" };
+import data from "./openapi.json" with { type: "json" };
 
 // Escape '<' so a closing script tag inside the spec cannot break the HTML parser
 const safeSpecJson = JSON.stringify(data).replace(/</g, "\\u003c");
@@ -22,6 +22,8 @@ const htmlBody = `
     </body>
   </html>
   `;
+
+console.log("terminal :", process.env.TERMINAL);
 
 export async function handler(event) {
   return {
