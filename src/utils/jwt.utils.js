@@ -13,7 +13,7 @@ const createToken = (payload) => {
     process.env.JWT_SECRET,
     {
       expiresIn: process.env.JWT_TOKEN_EXPIRES_IN,
-    }
+    },
   );
 
   return token;
@@ -36,10 +36,15 @@ const verifyToken = (event) => {
 
 const extractToken = (event) => {
   const { headers } = event;
-  const tokenExtracted = headers.authorization
-    ? headers.authorization.replace("Bearer ", "")
+  let tokenExtracted = headers.authorization
+    ? headers.authorization.replace(/Bearer/g, "").trim()
     : "";
 
+  // added for Scalar UI Bearer
+  tokenExtracted = tokenExtracted.endsWith(",")
+    ? tokenExtracted.slice(0, -1)
+    : tokenExtracted;
+  // console.log("tokens", tokenExtracted);
   return tokenExtracted;
 };
 

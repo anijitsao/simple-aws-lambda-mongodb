@@ -18,6 +18,8 @@ export function sendResponse(statusCode, responseBody) {
 
 export function sendForbiddenResponse() {
   return sendResponse(process.env.ERROR_FORBIDDEN_CODE, {
-    message: "Token validation error",
+    error: {
+      message: "Token validation error",
+    },
   });
 }

@@ -1,10 +1,5 @@
 // local dependencies
-import {
-  getAllUsers,
-  addUserToDB,
-  deleteUserFromDB,
-  updateUserToDB,
-} from "../shared/user.db.service.js";
+import { getAllUsers } from "../shared/user.db.service.js";
 
 import {
   sendResponse,

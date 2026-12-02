@@ -23,7 +23,6 @@
   },
   "devDependencies": {
     "serverless": "^4.47.0",
-    "serverless-dotenv-plugin": "^6.0.0",
     "serverless-offline": "^14.8.5"
   },
   "allowScripts": {

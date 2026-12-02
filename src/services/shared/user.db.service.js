@@ -28,12 +28,14 @@ const getAllUsers = async () => {
     usersInCache = JSON.parse(usersInCache);
     if (usersInCache) {
       closeConnectionToRedis();
-      return sendResponse(SUCCESS_CODE, { users: usersInCache });
+      return sendResponse(SUCCESS_CODE, { data: usersInCache });
     }
   } catch (error) {
     return sendResponse(ERROR_CODE, {
-      message: "Unable to get records from Redis",
-      error: error.toString(),
+      error: {
+        message: "Unable to get records from Redis",
+        error: error.toString(),
+      },
     });
   }
 
@@ -48,18 +50,20 @@ const getAllUsers = async () => {
       .find({})
       .toArray();
 
-    const users = data.length > 0 ? [...data] : [];
+    const users = [...data];
 
     // save data to Redis cache
     await setValueToRedis("allUsers", users);
-    const res = { users };
+    const res = { data: users };
 
     return sendResponse(SUCCESS_CODE, res);
   } catch (error) {
     // console.error("Error occurred", error);
     return sendResponse(ERROR_CODE, {
-      message: "Unable to get all records",
-      error: error.toString(),
+      error: {
+        message: "Unable to get all records",
+        error: error.toString(),
+      },
     });
   } finally {
     // close the connection to MongoDB Atlas
@@ -79,12 +83,16 @@ const addUserToDB = async (userToAdd) => {
       .collection(COLLECTION_USER_STICKER)
       .insertOne(userToAdd);
 
-    return sendResponse(SUCCESS_CODE, { ...userToAdd, _id: res.insertedId });
+    return sendResponse(SUCCESS_CODE, {
+      data: { ...userToAdd, _id: res.insertedId },
+    });
   } catch (error) {
     // console.error("Error occurred", error);
     return sendResponse(ERROR_CODE, {
-      message: "Unable to insert the record",
-      error: error.toString(),
+      error: {
+        message: "Unable to insert the record",
+        error: error.toString(),
+      },
     });
   } finally {
     // close the connection to MongoDB Atlas
@@ -103,11 +111,15 @@ const deleteUserFromDB = async (recordId) => {
       .collection(COLLECTION_USER_STICKER)
       .deleteOne({ _id: convertToObjectId(recordId) });
 
-    return sendResponse(SUCCESS_CODE, { deletedCount: res.deletedCount });
+    return sendResponse(SUCCESS_CODE, {
+      data: { deletedCount: res.deletedCount },
+    });
   } catch (error) {
     return sendResponse(ERROR_CODE, {
-      message: "Unable to delete the record",
-      error: error.toString(),
+      error: {
+        message: "Unable to delete the record",
+        error: error.toString(),
+      },
     });
   } finally {
     // close the connection to MongoDB Atlas
@@ -129,12 +141,16 @@ const updateUserToDB = async (updateId, updateDoc) => {
       .collection(COLLECTION_USER_STICKER)
       .updateOne(filter, { $set: { ...updateDoc } });
 
-    return sendResponse(SUCCESS_CODE, { modifiedCount: res.modifiedCount });
+    return sendResponse(SUCCESS_CODE, {
+      data: { modifiedCount: res.modifiedCount },
+    });
   } catch (error) {
     console.error("Error occurred: ", error);
     return sendResponse(ERROR_CODE, {
-      message: "Unable to update the record",
-      error: error.toString(),
+      error: {
+        message: "Unable to update the record",
+        error: error.toString(),
+      },
     });
   } finally {
     // close the connection to MongoDB Atlas
